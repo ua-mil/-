@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор треугольника</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#1a1a1a;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+.card{
+    background:#2a2a2a;
+    padding:20px;
+    border-radius:12px;
+    width:320px;
+    box-shadow:0 0 15px #00c8ff55;
+}
+h2{text-align:center;}
+input,select,button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+button{
+    background:#00bfff;
+    color:white;
+    cursor:pointer;
+}
+button:hover{
+    background:#009acd;
+}
+.result{
+    margin-top:15px;
+    font-size:20px;
+    text-align:center;
+    color:#00ff99;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Калькулятор треугольника</h2>
+
+<select id="mode">
+<option value="c">Найти гипотенузу</option>
+<option value="a">Найти катет A</option>
+<option value="b">Найти катет B</option>
+</select>
+
+<input type="number" id="x" placeholder="Первое значение">
+<input type="number" id="y" placeholder="Второе значение">
+
+<button onclick="calc()">Рассчитать</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function calc(){
+    const mode=document.getElementById("mode").value;
+    const x=parseFloat(document.getElementById("x").value);
+    const y=parseFloat(document.getElementById("y").value);
+
+    if(isNaN(x)||isNaN(y)){
+        document.getElementById("result").innerHTML="Введите числа";
+        return;
+    }
+
+    let r;
+
+    if(mode==="c"){
+        r=Math.sqrt(x*x+y*y);
+        document.getElementById("result").innerHTML="Гипотенуза = "+r.toFixed(2);
+    }
+
+    if(mode==="a"){
+        if(x<=y){
+            document.getElementById("result").innerHTML="Гипотенуза должна быть больше катета";
+            return;
+        }
+        r=Math.sqrt(x*x-y*y);
+        document.getElementById("result").innerHTML="Катет A = "+r.toFixed(2);
+    }
+
+    if(mode==="b"){
+        if(x<=y){
+            document.getElementById("result").innerHTML="Гипотенуза должна быть больше катета";
+            return;
+        }
+        r=Math.sqrt(x*x-y*y);
+        document.getElementById("result").innerHTML="Катет B = "+r.toFixed(2);
+    }
+}
+</script>
+
+</body>
+</html>
